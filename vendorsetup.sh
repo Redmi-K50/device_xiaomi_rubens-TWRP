@@ -27,20 +27,37 @@ if [ -f $FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go -a -f $FOX_MA
 
     # Build
     export LC_ALL="C"
-    export FOX_VERSION=$(date +%y.%m.%d)
-    export ALLOW_MISSING_DEPENDENCIES=true
-    export TARGET_DEVICE_ALT="rubens"
-    export FOX_VIRTUAL_AB_DEVICE=1
+    export ALLOW_MISSING_DEPENDENCIES=true    
     export FOX_USE_TWRP_RECOVERY_IMAGE_BUILDER=1
+    export FOX_VANILLA_BUILD=1
+    export FOX_AB_DEVICE=1
+    export FOX_VIRTUAL_AB_DEVICE=1    
+    
+    # ramdisk使用lz4压缩
+	export OF_USE_LZ4_COMPRESSION=1
+    #export OF_ENABLE_FS_COMPRESSION=1
+
+    # 版本设置
+	export FOX_MAINTAINER_PATCH_VERSION=$(date +%y%m%d)
     export OF_MAINTAINER="D8100-9000-TWRP-Device-Tree Team"
+    export TARGET_DEVICE_ALT="rubens"
 
     # Magiskboot
-    export OF_USE_MAGISKBOOT=1
+    export FOX_USE_UPDATED_MAGISKBOOT=1
     export OF_USE_MAGISKBOOT_FOR_ALL_PATCHES=1
     export FOX_PATCH_VBMETA_FLAG=1
 
     # Magisk
     #export FOX_USE_SPECIFIC_MAGISK_ZIP="$FOX_MANIFEST_ROOT/device/xiaomi/rubens/Magisk/Magisk-v25.2.zip"
+
+    # Vendor Boot recovery
+    export FOX_VENDOR_BOOT_RECOVERY=1
+    export FOX_RECOVERY_VENDOR_BOOT_PARTITION="/dev/block/by-name/vendor_boot"
+    export FOX_INSTALLER_VENDOR_BOOT_RAMDISK_INSTALL=1
+
+    # Vendor & System
+    export FOX_RECOVERY_SYSTEM_PARTITION="/dev/block/mapper/system"
+    export FOX_RECOVERY_VENDOR_PARTITION="/dev/block/mapper/vendor"
 
     # Binaries
     export FOX_USE_BASH_SHELL=1
@@ -68,6 +85,11 @@ if [ -f $FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go -a -f $FOX_MA
     export OF_HIDE_NOTCH=1
     export OF_CLOCK_POS=1
     export OF_ALLOW_DISABLE_NAVBAR=0
+    # 安装压缩包页面选项的最大数量，调小这个值会显示滚动条（大于4小于9时生效，默认为4）
+	export OF_OPTIONS_LIST_NUM=9
+
+    # 支持通过修补vbmeta/vbmeta_system禁用avb2.0
+	export OF_SUPPORT_VBMETA_AVB2_PATCHING=1
 
     # Backup
     export OF_QUICK_BACKUP_LIST="/boot;/vendor_boot;/data;"
@@ -82,7 +104,10 @@ if [ -f $FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go -a -f $FOX_MA
     # Others
     export OF_USE_GREEN_LED=0
     export OF_FLASHLIGHT_ENABLE=0
-    export TW_MAX_BRIGHTNESS=1200
+    # 禁用检查rom里的compatibility.zip
+	export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
+    # 设置一个很老的build时间，用于解决某些ROM例如MIUI刷机脚本里的防回滚保护检测
+	export FOX_BUGGED_AOSP_ARB_WORKAROUND="1546300800"; # Tuesday, January 1, 2019 12:00:00 AM GMT+00:00
 
     if [ -n "$FOX_BUILD_LOG_FILE" -a -f "$FOX_BUILD_LOG_FILE" ]; then
         export | grep "FOX" >>$FOX_BUILD_LOG_FILE
