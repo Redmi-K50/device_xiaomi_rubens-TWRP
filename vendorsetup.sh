@@ -20,11 +20,7 @@
 
 FOX_MANIFEST_ROOT=$(gettop)
 if [ -f $FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go -a -f $FOX_MANIFEST_ROOT/bootable/recovery/orangefox.mk ]; then
-    if [ -z "$TW_DEFAULT_LANGUAGE" ]; then
-        unset TW_DEFAULT_LANGUAGE
-        export TW_DEFAULT_LANGUAGE="zh_CN"
-    fi
-
+    
     # Build
     export LC_ALL="C"
     export ALLOW_MISSING_DEPENDENCIES=true    
@@ -35,7 +31,7 @@ if [ -f $FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go -a -f $FOX_MA
     
     # ramdisk使用lz4压缩
 	export OF_USE_LZ4_COMPRESSION=1
-    #export OF_ENABLE_FS_COMPRESSION=1
+    export OF_ENABLE_FS_COMPRESSION=1
 
     # 版本设置
 	export FOX_MAINTAINER_PATCH_VERSION=$(date +%y%m%d)
@@ -100,6 +96,7 @@ if [ -f $FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go -a -f $FOX_MA
     # export OF_SUPPORT_ALL_BLOCK_OTA_UPDATES=1
     export OF_FIX_OTA_UPDATE_MANUAL_FLASH_ERROR=1
     export OF_DISABLE_MIUI_OTA_BY_DEFAULT=1
+    export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
 
     # Others
     export OF_USE_GREEN_LED=0

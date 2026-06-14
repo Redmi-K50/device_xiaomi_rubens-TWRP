@@ -18,3 +18,9 @@ ro.hardware.gatekeeper=beanpod
 persist.sys.timezone="Asia/Shanghai"
 
 persist.sys.fuse.passthrough.enable=true
+
+ro.product.brand=Redmi
+ro.product.name=rubens
+ro.product.marketname=Redmi K50
+ro.product.device=rubens
+ro.product.model=22041211AC

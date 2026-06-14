@@ -16,9 +16,12 @@
 
 DEVICE_PATH := device/xiaomi/rubens
 
+# Soong namespaces
+PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
+
 # API
 PRODUCT_SHIPPING_API_LEVEL := 31
-PRODUCT_TARGET_VNDK_VERSION := 31
+PRODUCT_TARGET_VNDK_VERSION := 34
 
 # A/B
 AB_OTA_UPDATER := true
@@ -88,6 +91,7 @@ PRODUCT_PACKAGES += \
 # Keymint
 PRODUCT_PACKAGES += \
     android.hardware.security.keymint \
+    android.hardware.security.keymint-V1-ndk_platform \
     android.hardware.security.secureclock \
     android.hardware.security.sharedsecret
 
@@ -104,5 +108,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_EXTRA_RECOVERY_KEYS += \
     $(DEVICE_PATH)/security/releasekey
 
-# Soong namespaces
-PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
+
+
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
+# Kernel Version 5.4+
+PRODUCT_ENABLE_UFFD_GC := true
